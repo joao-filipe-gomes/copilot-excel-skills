@@ -10,6 +10,7 @@ A skill is a `SKILL.md` file that teaches the assistant to run one task the same
 |---|---|
 | [`financial-title-normalizer`](skills/financial-title-normalizer/SKILL.md) | Normalizes security names (equities, funds, bonds, rights, ADRs), writes suggestions and notes to confirmed columns, and builds an `import_sheet` with only the names that changed. |
 | [`statement-reconciliation`](skills/statement-reconciliation/SKILL.md) | Reconciles PDF custodian statements against an Excel workbook: matches positions, fills clean market value and accrued income, explains material differences, and only closes when totals tie and the status is approved. |
+| [`report-consistency-check`](skills/report-consistency-check/SKILL.md) | Review-only checks on a finished report workbook: totals and allocations agree across feeder sheets, inconsistent formulas, and product cost (TER) against a reference file by ISIN. Reports findings, never edits. |
 
 ## Design principles
 
@@ -22,6 +23,8 @@ A skill is a `SKILL.md` file that teaches the assistant to run one task the same
 ## Examples
 
 **Reconciliation.** [`examples/sample_reconciliation.xlsx`](examples/sample_reconciliation.xlsx) is a fictional account with six positions. The rule is clean market value + accrued income = statement total. Two items are flagged outside the 1% tolerance and explained in the comment column; the sheet closes with an unreconciled difference of 0 and status APPROVED.
+
+**Report check.** [`examples/sample_report_check.xlsx`](examples/sample_report_check.xlsx) has planted issues for the skill to find: a typed Equities total that no longer matches the feeder sheets (495,000 against 500,000), a formula with a typed 1.02 factor, a hard-coded cost, and a TER that differs from the reference (0.75% against 0.65%).
 
 **Naming.** [`examples/sample_titles.xlsx`](examples/sample_titles.xlsx) has 10 fictional securities, with suggested names, notes and the resulting `import_sheet`. All issuers and identifiers are invented.
 
