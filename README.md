@@ -9,6 +9,7 @@ A skill is a `SKILL.md` file that teaches the assistant to run one task the same
 | Skill | What it does |
 |---|---|
 | [`financial-title-normalizer`](skills/financial-title-normalizer/SKILL.md) | Normalizes security names (equities, funds, bonds, rights, ADRs), writes suggestions and notes to confirmed columns, and builds an `import_sheet` with only the names that changed. |
+| [`statement-reconciliation`](skills/statement-reconciliation/SKILL.md) | Reconciles PDF custodian statements against an Excel workbook: matches positions, fills clean market value and accrued income, explains material differences, and only closes when totals tie and the status is approved. |
 
 ## Design principles
 
@@ -18,9 +19,11 @@ A skill is a `SKILL.md` file that teaches the assistant to run one task the same
 - **Control totals.** The skill ends with a check: reviewed = changed + kept.
 - **Traceable output.** Every change has a concrete note; unchanged rows have none.
 
-## Example
+## Examples
 
-[`examples/sample_titles.xlsx`](examples/sample_titles.xlsx) has 10 fictional securities, with suggested names, notes and the resulting `import_sheet`. All issuers and identifiers are invented.
+**Reconciliation.** [`examples/sample_reconciliation.xlsx`](examples/sample_reconciliation.xlsx) is a fictional account with six positions. The rule is clean market value + accrued income = statement total. Two items are flagged outside the 1% tolerance and explained in the comment column; the sheet closes with an unreconciled difference of 0 and status APPROVED.
+
+**Naming.** [`examples/sample_titles.xlsx`](examples/sample_titles.xlsx) has 10 fictional securities, with suggested names, notes and the resulting `import_sheet`. All issuers and identifiers are invented.
 
 | Original | Suggested |
 |---|---|
