@@ -2,6 +2,8 @@
 
 Reusable skills (Markdown instruction files) for Copilot in Excel, focused on investment reporting and data quality.
 
+> **What this shows:** How I turn recurring reporting work into reusable, rule-based instructions for Copilot in Excel: what to check first, what never to change, when to stop and ask.
+
 A skill is a `SKILL.md` file that teaches the assistant to run one task the same way every time: what to check first, what never to change, when to ask, and what "done" means. The value is in the rules, not in a prompt.
 
 ## Skills
