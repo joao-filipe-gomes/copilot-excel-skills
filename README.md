@@ -1,4 +1,4 @@
-# Copilot Excel Skills
+<img src="assets/banner.png" alt="Copilot Excel Skills" width="100%">
 
 Reusable skills (Markdown instruction files) for Copilot in Excel, focused on investment reporting and data quality.
 
